@@ -1,5 +1,5 @@
 --TEST--
-Test using annotations
+Test using the NoTimeLimit attribute
 --FILE--
 <?php
 
@@ -8,7 +8,7 @@ declare(strict_types=1);
 $old = getenv('GITHUB_ACTIONS');
 putenv('GITHUB_ACTIONS');
 
-$_SERVER['argv'][] = 'tests/end-to-end/no-time-limit/AnnotationsTest.php';
+$_SERVER['argv'][] = 'tests/end-to-end/no-time-limit/AttributesTest.php';
 $_SERVER['argv'][] = '--no-coverage';
 $_SERVER['argv'][] = '--colors=never';
 
@@ -26,7 +26,7 @@ Random Seed:   %s
 ..                                                                  2 / 2 (100%)
 
 Nexus\PHPUnit\Tachycardia\TachycardiaExtension identified this sole slow test:
-⚠  Took %s from %s limit to run Nexus\\PHPUnit\\Tachycardia\\Tests\\EndToEnd\\NoTimeLimit\\AnnotationsTest::testSlowTestUsesClassTimeLimit
+⚠  Took %s from %s limit to run Nexus\\PHPUnit\\Tachycardia\\Tests\\EndToEnd\\NoTimeLimit\\AttributesTest::testSlowTestUsesClassTimeLimit
 
 Slow tests: Time: %s (%f%%)
 

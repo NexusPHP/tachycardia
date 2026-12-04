@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Nexus\PHPUnit\Tachycardia\Subscriber\Test;
 
+use Nexus\PHPUnit\Tachycardia\Metadata\Parser\Registry;
 use Nexus\PHPUnit\Tachycardia\SlowTest\SlowTestIdentifier;
 use Nexus\PHPUnit\Tachycardia\Stopwatch;
 use PHPUnit\Event;
@@ -26,6 +27,12 @@ final class PreparedSubscriber implements Event\Test\PreparedSubscriber
 
     public function notify(Event\Test\Prepared $event): void
     {
+        $test = $event->test();
+
+        if ($test instanceof Event\Code\TestMethod) {
+            Registry::parser()->forClassAndMethod($test->className(), $test->methodName());
+        }
+
         $this->stopwatch->start(
             SlowTestIdentifier::fromTest($event->test()),
             $event->telemetryInfo()->time(),

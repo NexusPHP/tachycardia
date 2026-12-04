@@ -35,7 +35,10 @@ final class ParserChain implements Parser
             return $limits;
         }
 
-        return $this->annotationParser->forClass($className);
+        $limits = $this->annotationParser->forClass($className);
+        $this->deprecateAnnotations($limits, $className);
+
+        return $limits;
     }
 
     public function forMethod(string $className, string $methodName): LimitCollection
@@ -46,11 +49,26 @@ final class ParserChain implements Parser
             return $limits;
         }
 
-        return $this->annotationParser->forMethod($className, $methodName);
+        $limits = $this->annotationParser->forMethod($className, $methodName);
+        $this->deprecateAnnotations($limits, $className.'::'.$methodName);
+
+        return $limits;
     }
 
     public function forClassAndMethod(string $className, string $methodName): LimitCollection
     {
         return $this->forClass($className)->mergeWith($this->forMethod($className, $methodName));
+    }
+
+    private function deprecateAnnotations(LimitCollection $limits, string $symbol): void
+    {
+        if ($limits->isEmpty()) {
+            return;
+        }
+
+        trigger_error(
+            \sprintf('Time limit annotations on %s are deprecated, use the TimeLimit and NoTimeLimit attributes instead.', $symbol),
+            \E_USER_DEPRECATED,
+        );
     }
 }

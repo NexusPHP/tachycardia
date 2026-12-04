@@ -15,8 +15,8 @@ namespace Nexus\PHPUnit\Tachycardia\Tests\Metadata\Parser;
 
 use Nexus\PHPUnit\Tachycardia\Metadata\Parser\Parser;
 use Nexus\PHPUnit\Tachycardia\Parameter\Limit;
-use Nexus\PHPUnit\Tachycardia\Tests\Parameter\LimitTest;
-use Nexus\PHPUnit\Tachycardia\Tests\Parameter\PrecisionTest;
+use Nexus\PHPUnit\Tachycardia\Tests\Metadata\Parser\Fixture\NoTimeLimitAnnotated;
+use Nexus\PHPUnit\Tachycardia\Tests\Metadata\Parser\Fixture\TimeLimitAnnotated;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 
@@ -25,7 +25,7 @@ abstract class AbstractAnnotationParserTestCase extends TestCase
     #[TestDox('@timeLimit annotation on class')]
     final public function testTimeLimitAnnotationOnClass(): void
     {
-        $collection = $this->parser()->forClass(LimitTest::class);
+        $collection = $this->parser()->forClass(TimeLimitAnnotated::class);
 
         self::assertCount(1, $collection);
         self::assertTrue($collection->asArray()[0]->hasTimeLimit());
@@ -35,7 +35,7 @@ abstract class AbstractAnnotationParserTestCase extends TestCase
     #[TestDox('@timeLimit annotation on method')]
     final public function testTimeLimitAnnotationOnMethod(): void
     {
-        $collection = $this->parser()->forMethod(LimitTest::class, 'testLimitParameterReturnsTheSecondsAsDuration');
+        $collection = $this->parser()->forMethod(TimeLimitAnnotated::class, 'annotatedMethod');
 
         self::assertCount(1, $collection);
         self::assertTrue($collection->asArray()[0]->hasTimeLimit());
@@ -45,7 +45,7 @@ abstract class AbstractAnnotationParserTestCase extends TestCase
     #[TestDox('@timeLimit annotation on both class and method')]
     final public function testTimeLimitAnnotationOnBothClassAndMethod(): void
     {
-        $collection = $this->parser()->forClassAndMethod(LimitTest::class, 'testLimitParameterReturnsTheSecondsAsDuration');
+        $collection = $this->parser()->forClassAndMethod(TimeLimitAnnotated::class, 'annotatedMethod');
 
         self::assertCount(2, $collection);
         self::assertTrue($collection->asArray()[0]->hasTimeLimit());
@@ -58,7 +58,7 @@ abstract class AbstractAnnotationParserTestCase extends TestCase
     #[TestDox('@noTimeLimit annotation on class')]
     final public function testNoTimeLimitAnnotationOnClass(): void
     {
-        $collection = $this->parser()->forClass(PrecisionTest::class);
+        $collection = $this->parser()->forClass(NoTimeLimitAnnotated::class);
 
         self::assertCount(1, $collection);
         self::assertFalse($collection->asArray()[0]->hasTimeLimit());
@@ -68,7 +68,7 @@ abstract class AbstractAnnotationParserTestCase extends TestCase
     #[TestDox('@noTimeLimit annotation on method')]
     final public function testNoTimeLimitAnnotationOnMethod(): void
     {
-        $collection = $this->parser()->forMethod(PrecisionTest::class, 'testPrecisionReturnsThePrecisionNumber');
+        $collection = $this->parser()->forMethod(NoTimeLimitAnnotated::class, 'annotatedMethod');
 
         self::assertCount(1, $collection);
         self::assertFalse($collection->asArray()[0]->hasTimeLimit());
@@ -78,7 +78,7 @@ abstract class AbstractAnnotationParserTestCase extends TestCase
     #[TestDox('@noTimeLimit annotation for both class and method')]
     final public function testNoTimeLimitAnnotationOnBothClassAndMethod(): void
     {
-        $collection = $this->parser()->forClassAndMethod(PrecisionTest::class, 'testPrecisionReturnsThePrecisionNumber');
+        $collection = $this->parser()->forClassAndMethod(NoTimeLimitAnnotated::class, 'annotatedMethod');
 
         self::assertCount(2, $collection);
         self::assertFalse($collection->asArray()[0]->hasTimeLimit());

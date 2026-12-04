@@ -13,16 +13,17 @@ declare(strict_types=1);
 
 namespace Nexus\PHPUnit\Tachycardia\Tests\EndToEnd\NoTimeLimit;
 
+use Nexus\PHPUnit\Tachycardia\Attribute\NoTimeLimit;
+use Nexus\PHPUnit\Tachycardia\Attribute\TimeLimit;
 use PHPUnit\Framework\Attributes\CoversNothing;
 use PHPUnit\Framework\TestCase;
 
 /**
  * @internal
- *
- * @timeLimit 2.0
  */
 #[CoversNothing]
-final class AnnotationsTest extends TestCase
+#[TimeLimit(2.0)]
+final class AttributesTest extends TestCase
 {
     /**
      * This should be reported as slow using the class time limit.
@@ -34,10 +35,9 @@ final class AnnotationsTest extends TestCase
     }
 
     /**
-     * This should not be reported as slow since this uses the method's time limit.
-     *
-     * @noTimeLimit
+     * This should not be reported as slow since the method opts out of time limits.
      */
+    #[NoTimeLimit]
     public function testSlowTestUsesMethodTimeLimit(): void
     {
         $this->expectNotToPerformAssertions();

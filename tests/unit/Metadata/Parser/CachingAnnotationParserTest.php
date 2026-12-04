@@ -16,7 +16,7 @@ namespace Nexus\PHPUnit\Tachycardia\Tests\Metadata\Parser;
 use Nexus\PHPUnit\Tachycardia\Metadata\Parser\AnnotationParser;
 use Nexus\PHPUnit\Tachycardia\Metadata\Parser\CachingParser;
 use Nexus\PHPUnit\Tachycardia\Metadata\Parser\Parser;
-use Nexus\PHPUnit\Tachycardia\Tests\Parameter\LimitTest;
+use Nexus\PHPUnit\Tachycardia\Tests\Metadata\Parser\Fixture\TimeLimitAnnotated;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
@@ -30,16 +30,16 @@ final class CachingAnnotationParserTest extends AbstractAnnotationParserTestCase
         $parser = $this->parser();
 
         self::assertSame(
-            $parser->forClass(LimitTest::class),
-            $parser->forClass(LimitTest::class),
+            $parser->forClass(TimeLimitAnnotated::class),
+            $parser->forClass(TimeLimitAnnotated::class),
         );
         self::assertSame(
-            $parser->forMethod(LimitTest::class, 'testLimitParameterReturnsTheSecondsAsDuration'),
-            $parser->forMethod(LimitTest::class, 'testLimitParameterReturnsTheSecondsAsDuration'),
+            $parser->forMethod(TimeLimitAnnotated::class, 'annotatedMethod'),
+            $parser->forMethod(TimeLimitAnnotated::class, 'annotatedMethod'),
         );
         self::assertSame(
-            $parser->forClassAndMethod(LimitTest::class, 'testLimitParameterReturnsTheSecondsAsDuration'),
-            $parser->forClassAndMethod(LimitTest::class, 'testLimitParameterReturnsTheSecondsAsDuration'),
+            $parser->forClassAndMethod(TimeLimitAnnotated::class, 'annotatedMethod'),
+            $parser->forClassAndMethod(TimeLimitAnnotated::class, 'annotatedMethod'),
         );
     }
 

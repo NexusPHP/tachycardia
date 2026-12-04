@@ -24,7 +24,9 @@ $finder = Finder::create()
     ->append([__FILE__])
 ;
 
-$overrides = [];
+$overrides = [
+    'error_suppression' => ['mute_deprecation_error' => false],
+];
 $options = [
     'finder' => $finder,
     'cacheFile' => 'build/.php-cs-fixer.cache',

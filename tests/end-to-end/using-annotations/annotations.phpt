@@ -23,7 +23,7 @@ Runtime: %s
 Configuration: %s
 Random Seed:   %s
 
-..                                                                  2 / 2 (100%)
+%s                                                                  2 / 2 (100%)
 
 Nexus\PHPUnit\Tachycardia\TachycardiaExtension identified this sole slow test:
 ⚠  Took %fs from 2.0000s limit to run Nexus\\PHPUnit\\Tachycardia\\Tests\\EndToEnd\\UsingAnnotations\\AnnotationsTest::testSlowTestUsesClassTimeLimit
@@ -32,4 +32,8 @@ Slow tests: Time: %s (%f%%)
 
 Time: %s, Memory: %f MB
 
-OK (2 tests, 0 assertions)
+%d test%S triggered 2 deprecations:
+
+%A
+OK, but there were issues!
+Tests: 2, Assertions: 0, Deprecations: 2.
