@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace Nexus\PHPUnit\Tachycardia;
 
 use Nexus\PHPUnit\Tachycardia\SlowTest\SlowTestIdentifier;
-use PHPUnit\Event\Telemetry\Duration;
 use PHPUnit\Event\Telemetry\HRTime;
 
 /**
@@ -36,10 +35,23 @@ final class Stopwatch
     {
         $testId = $identifier->id();
 
-        if (\array_key_exists($testId, $this->testTimes)) {
-            return $stopTime->duration($this->testTimes[$testId]);
+        if (! \array_key_exists($testId, $this->testTimes)) {
+            return Duration::fromSecondsAndNanoseconds(0, 0);
         }
 
-        return Duration::fromSecondsAndNanoseconds(0, 0);
+        $startTime = $this->testTimes[$testId];
+        $seconds = $stopTime->seconds() - $startTime->seconds();
+        $nanoseconds = $stopTime->nanoseconds() - $startTime->nanoseconds();
+
+        if ($nanoseconds < 0) {
+            --$seconds;
+            $nanoseconds += 1_000_000_000;
+        }
+
+        if ($seconds < 0) {
+            return Duration::fromSecondsAndNanoseconds(0, 0);
+        }
+
+        return Duration::fromSecondsAndNanoseconds($seconds, $nanoseconds);
     }
 }

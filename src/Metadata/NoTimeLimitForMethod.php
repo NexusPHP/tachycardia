@@ -13,7 +13,7 @@ declare(strict_types=1);
 
 namespace Nexus\PHPUnit\Tachycardia\Metadata;
 
-use PHPUnit\Event\Telemetry\Duration;
+use Nexus\PHPUnit\Tachycardia\Duration;
 
 /**
  * @internal

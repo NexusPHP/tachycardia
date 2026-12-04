@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Nexus\PHPUnit\Tachycardia\SlowTest;
 
+use Nexus\PHPUnit\Tachycardia\Duration;
 use PHPUnit\Event\Code\Test;
-use PHPUnit\Event\Telemetry\Duration;
 
 /**
  * A representation of a slow test.

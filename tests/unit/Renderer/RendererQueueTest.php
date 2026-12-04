@@ -13,13 +13,13 @@ declare(strict_types=1);
 
 namespace Nexus\PHPUnit\Tachycardia\Tests\Renderer;
 
+use Nexus\PHPUnit\Tachycardia\Duration;
 use Nexus\PHPUnit\Tachycardia\Renderer\CiRenderer;
 use Nexus\PHPUnit\Tachycardia\Renderer\Renderer;
 use Nexus\PHPUnit\Tachycardia\Renderer\RendererQueue;
 use Nexus\PHPUnit\Tachycardia\SlowTest\SlowTest;
 use Nexus\PHPUnit\Tachycardia\SlowTest\SlowTestCollection;
 use Nexus\PHPUnit\Tachycardia\SlowTest\SlowTestIdentifier;
-use PHPUnit\Event\Telemetry\Duration;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\Stub;

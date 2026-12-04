@@ -13,8 +13,8 @@ declare(strict_types=1);
 
 namespace Nexus\PHPUnit\Tachycardia\Metadata;
 
+use Nexus\PHPUnit\Tachycardia\Duration;
 use Nexus\PHPUnit\Tachycardia\Parameter\Limit as LimitParameter;
-use PHPUnit\Event\Telemetry\Duration;
 
 /**
  * @internal

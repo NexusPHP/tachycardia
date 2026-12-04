@@ -14,13 +14,13 @@ declare(strict_types=1);
 namespace Nexus\PHPUnit\Tachycardia\Renderer;
 
 use Nexus\PHPUnit\Tachycardia\Console\Color;
+use Nexus\PHPUnit\Tachycardia\Duration;
 use Nexus\PHPUnit\Tachycardia\DurationFormatter;
 use Nexus\PHPUnit\Tachycardia\Parameter\Precision;
 use Nexus\PHPUnit\Tachycardia\Parameter\ReportCount;
 use Nexus\PHPUnit\Tachycardia\SlowTest\SlowTest;
 use Nexus\PHPUnit\Tachycardia\SlowTest\SlowTestCollection;
 use Nexus\PHPUnit\Tachycardia\TachycardiaExtension;
-use PHPUnit\Event\Telemetry\Duration;
 use PHPUnit\Event\Telemetry\Info;
 
 abstract class AbstractConsoleRenderer implements ColorAwareRenderer, DurationFormatterAwareRenderer, Renderer, ReportCountAwareRenderer

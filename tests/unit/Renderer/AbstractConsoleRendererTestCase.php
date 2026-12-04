@@ -13,11 +13,11 @@ declare(strict_types=1);
 
 namespace Nexus\PHPUnit\Tachycardia\Tests\Renderer;
 
+use Nexus\PHPUnit\Tachycardia\Duration;
 use Nexus\PHPUnit\Tachycardia\Renderer\AbstractConsoleRenderer;
 use Nexus\PHPUnit\Tachycardia\SlowTest\SlowTest;
 use Nexus\PHPUnit\Tachycardia\SlowTest\SlowTestCollection;
 use Nexus\PHPUnit\Tachycardia\SlowTest\SlowTestIdentifier;
-use PHPUnit\Event\Telemetry\Duration;
 use PHPUnit\Framework\TestCase;
 
 abstract class AbstractConsoleRendererTestCase extends TestCase

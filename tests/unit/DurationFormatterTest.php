@@ -14,8 +14,8 @@ declare(strict_types=1);
 namespace Nexus\PHPUnit\Tachycardia\Tests;
 
 use Nexus\PHPUnit\Tachycardia\Attribute\NoTimeLimit;
+use Nexus\PHPUnit\Tachycardia\Duration;
 use Nexus\PHPUnit\Tachycardia\DurationFormatter;
-use PHPUnit\Event\Telemetry\Duration;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;

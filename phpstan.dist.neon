@@ -21,6 +21,11 @@ parameters:
   treatPhpDocTypesAsCertain: false
   ignoreErrors:
     -
+      identifier: staticMethod.internal
+      message: '#^Call to internal static method PHPUnit\\Event\\Telemetry\\HRTime::fromSecondsAndNanoseconds\(\)#'
+      reportUnmatched: false
+      path: tests/unit/StopwatchTest.php
+    -
       identifier: method.deprecated
       message: '#^Call to deprecated method expectExceptionMessage\(\) of class PHPUnit\\Framework\\TestCase#'
       reportUnmatched: false
