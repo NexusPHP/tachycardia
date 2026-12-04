@@ -4,6 +4,27 @@ All notable changes to this library will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v2.5.0](https://github.com/NexusPHP/tachycardia/compare/v2.4.3...v2.5.0) - 2026-12-04
+
+### Deprecated
+
+- Deprecate the `@timeLimit` and `@noTimeLimit` annotations in favour of the `TimeLimit` and `NoTimeLimit` attributes. Tests configured through annotations now trigger a deprecation notice, and support will be removed in the next major version.
+
+### Fixed
+
+- Fix PHPStan failures on PHPUnit 12.5 and 13.0 by replacing PHPUnit's internal `Duration` with an internal one
+- Fix multiline promoted properties
+
+### Changed
+
+- Report abandoned packages
+- Rename phpunit and phpstan config files
+- Ignore PHPStan deprecation of `expectExceptionMessage()`
+- Bump actions/cache from 5.0.4 to 6.1.0 (#19, #24, #25)
+- Bump actions/checkout from 6.0.2 to 7.0.1 (#21, #23, #26)
+- Bump shivammathur/setup-php from 2.37.0 to 2.40.0 (#20, #22, #28)
+- Bump coverallsapp/github-action from 2.3.7 to 2.3.8 (#27)
+
 ## [v2.4.3](https://github.com/NexusPHP/tachycardia/compare/v2.4.2...v2.4.3) - 2026-04-10
 
 ### Changed
