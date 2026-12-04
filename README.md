@@ -134,7 +134,7 @@ If you wish to customize one or more of the available options, you can just chan
     - [Setting custom time limits per test](docs/custom_time_limits.md#setting-custom-time-limits-per-test)
     - [Setting custom time limits per class](docs/custom_time_limits.md#setting-custom-time-limits-per-class)
     - [Disabling time limits per test or per class](docs/custom_time_limits.md#disabling-time-limits-per-test-or-per-class)
-    - [Using Attributes instead](docs/custom_time_limits.md#using-attributes-instead)
+    - [Migrating from annotations](docs/custom_time_limits.md#migrating-from-annotations)
 - [Tabulating results instead of plain render](docs/tabulating_results.md)
 - [Rerunning slow tests to see if these are fast now](docs/rerunning_tests.md)
 
