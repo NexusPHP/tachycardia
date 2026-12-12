@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Nexus\PHPUnit\Tachycardia\Tests\EndToEnd\NoOutput;
 
 use PHPUnit\Framework\Attributes\CoversNothing;
+use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -27,9 +28,9 @@ final class AnnotationsTest extends TestCase
     /**
      * This should be reported as slow using the class time limit.
      */
+    #[DoesNotPerformAssertions]
     public function testSlowTestUsesClassTimeLimit(): void
     {
-        $this->expectNotToPerformAssertions();
         usleep(2500000); // 2.5 seconds
     }
 
@@ -38,9 +39,9 @@ final class AnnotationsTest extends TestCase
      *
      * @timeLimit 3.0
      */
+    #[DoesNotPerformAssertions]
     public function testSlowTestUsesMethodTimeLimit(): void
     {
-        $this->expectNotToPerformAssertions();
         usleep(2500000); // 2.5 seconds
     }
 }
